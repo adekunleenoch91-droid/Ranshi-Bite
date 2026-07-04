@@ -37,20 +37,25 @@ export default function Navbar() {
   return (
     <>
       <motion.header
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
+        initial={{ y: -80, opacity: 0, filter: "blur(6px)" }}
+        animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
         transition={{ duration: 1, ease: EASE, delay: 0.2 }}
         className="fixed inset-x-0 top-0 z-[500]"
       >
         <div
           className={cn(
-            "transition-all duration-500 ease-expo",
+            "transition-all duration-700 ease-expo",
             solid
-              ? "border-b border-white/5 bg-ink/70 backdrop-blur-xl"
-              : "bg-transparent"
+              ? "border-b border-white/10 bg-ink/85 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.9)] backdrop-blur-md"
+              : "border-b border-transparent bg-transparent backdrop-blur-0"
           )}
         >
-          <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 md:px-10">
+          <nav
+            className={cn(
+              "mx-auto flex max-w-[1400px] items-center justify-between px-6 transition-all duration-700 ease-expo md:px-10",
+              solid ? "py-3.5" : "py-5"
+            )}
+          >
             {/* Logo */}
             <button
               onClick={() => go("#top")}

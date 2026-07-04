@@ -81,10 +81,10 @@ body {
 }
 
 .display-hero {
-  font-size: clamp(3rem, 11vw, 12rem);
-  line-height: 0.92;
-  letter-spacing: -0.04em;
-  font-weight: 500;
+  font-size: clamp(2.5rem, 7vw, 6.75rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 600;
 }
 
 .display-lg {

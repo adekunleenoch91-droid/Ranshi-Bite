@@ -33,7 +33,7 @@ export const IMAGES = {
   // Signature menu
   menuClassic: "photo-1561651823-34feb02250e4",
   menuBeef: "photo-1606755962773-d324e0a13086",
-  menuFalafel: "photo-1547058968-5bc0f4148e2f",
+  menuFalafel: "photo-1546069901-ba9599a7e63c", // fresh plant-based bowl
   menuPlatter: "photo-1544025162-d76694265947",
   menuFries: "photo-1573080496219-bb080dd4f877",
   menuFamily: "photo-1504674900247-0877df9cc836",
