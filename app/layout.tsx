@@ -32,9 +32,9 @@ export const metadata: Metadata = {
     siteName: "Ranchi Bite",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=1200&q=80",
-        width: 1200,
-        height: 630,
+        url: "/images/hero.webp",
+        width: 2000,
+        height: 1124,
         alt: "Flame-grilled shawarma at Ranchi Bite",
       },
     ],
@@ -43,9 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [
-      "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=1200&q=80",
-    ],
+    images: ["/images/hero.webp"],
   },
   robots: { index: true, follow: true },
 };
@@ -64,8 +62,7 @@ const jsonLd = {
   servesCuisine: ["Shawarma", "Middle Eastern", "Grill"],
   priceRange: "₦₦",
   url: SITE_URL,
-  image:
-    "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=1200&q=80",
+  image: `${SITE_URL}/images/hero.webp`,
   address: {
     "@type": "PostalAddress",
     streetAddress: "18 Flame Street, Lekki Phase 1",
@@ -113,7 +110,8 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@300;400;500;600;700&display=swap"
           rel="stylesheet"
         />
-        <link rel="preconnect" href="https://images.unsplash.com" />
+        {/* Preload the hero image so it paints immediately */}
+        <link rel="preload" as="image" href="/images/hero.webp" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

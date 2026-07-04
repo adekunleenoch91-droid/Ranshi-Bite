@@ -1,27 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { ux } from "@/lib/utils";
 
 type Props = {
-  /** Unsplash photo id, e.g. "photo-1529006557810-274b9b2fc783" */
+  /** Local asset path ("/images/...") or an Unsplash photo id */
   id: string;
   alt: string;
   className?: string;
-  /** delivery width for the CDN */
+  /** delivery width when the source is a remote CDN id */
   width?: number;
   quality?: number;
   priority?: boolean;
   sizes?: string;
+  /** CSS object-position for the cover crop, e.g. "center right" */
+  position?: string;
 };
 
 /**
- * Resilient food image. Loads authentic Unsplash photography directly from the
- * Unsplash CDN (auto webp/avif + resize = optimized, no server round-trip),
- * fading in on load. If a source ever fails, it degrades to an on-brand
- * gradient tile instead of a broken-image icon — the layout always looks
- * intentional and premium.
+ * Resilient food image. Self-hosted assets (paths starting with "/") are served
+ * same-origin as pre-optimised WebP — guaranteed to load and fast. Any remote
+ * Unsplash id is delivered via its CDN. Images fade in on load, and if a source
+ * ever fails they degrade to an on-brand gradient tile instead of a broken
+ * icon — the layout always looks intentional and premium.
  */
 export default function SmartImage({
   id,
@@ -31,9 +33,23 @@ export default function SmartImage({
   quality = 80,
   priority = false,
   sizes,
+  position,
 }: Props) {
+  const src = id.startsWith("/") ? id : ux(id, { w: width, q: quality });
+  const imgRef = useRef<HTMLImageElement>(null);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+
+  // A preloaded/cached image can finish before React attaches onLoad, leaving
+  // it stuck invisible. Reconcile with the element's actual state on mount.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!img) return;
+    if (img.complete) {
+      if (img.naturalWidth > 0) setLoaded(true);
+      else setFailed(true);
+    }
+  }, []);
 
   return (
     <span
@@ -65,13 +81,15 @@ export default function SmartImage({
       {!failed && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={ux(id, { w: width, q: quality })}
+          ref={imgRef}
+          src={src}
           alt={alt}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
           sizes={sizes}
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
+          style={position ? { objectPosition: position } : undefined}
           className={cn(
             "h-full w-full object-cover transition-[opacity,transform] duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
             loaded ? "scale-100 opacity-100" : "scale-105 opacity-0"

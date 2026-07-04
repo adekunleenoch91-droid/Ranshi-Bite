@@ -1,55 +1,59 @@
 /**
  * Central content + curated real food photography.
  *
- * All imagery references Unsplash photo IDs — authentic, professionally shot,
- * royalty-free photographs (no AI-generated imagery). Delivery goes through
- * Unsplash's own CDN with auto-format/resize for optimization.
+ * All imagery is authentic, professionally shot photography (no AI-generated
+ * imagery), optimised to WebP and self-hosted — see IMAGES below.
  */
 
+/**
+ * Self-hosted, optimised WebP photography served from /public/images.
+ * Same-origin delivery = guaranteed to load and fast (Vercel edge cached),
+ * with no dependency on any third-party image host.
+ */
 export const IMAGES = {
   // Hero / cinematic
-  heroWrap: "photo-1529006557810-274b9b2fc783", // grilled meat on skewer
-  heroFlame: "photo-1555939594-58d7cb561ad1", // flame grilling
-  heroPlate: "photo-1633321702518-7feccafb94d5", // wrap / shawarma
+  heroWrap: "/images/ingredients-dark.webp", // dark slate + fresh ingredients, empty centre for text
+  heroFlame: "/images/hero.webp",
+  heroPlate: "/images/mixed-shawarma.webp",
 
   // Featured shawarma
-  chickenShawarma: "photo-1561651823-34feb02250e4", // doner meat close
-  beefShawarma: "photo-1606755962773-d324e0a13086", // kebab plate
-  mixedGrill: "photo-1529006557810-274b9b2fc783",
-  spicyWrap: "photo-1600891964599-f61ba0e24092", // saucy dish
+  chickenShawarma: "/images/chicken-shawarma.webp",
+  beefShawarma: "/images/beef-shawarma.webp",
+  mixedGrill: "/images/mixed-shawarma.webp",
+  spicyWrap: "/images/loaded.webp",
 
   // Story
-  storyInterior: "photo-1517248135467-4c7edcad34c4", // restaurant interior
-  storyChef: "photo-1577219491135-ce391730fb2c", // chef
+  storyInterior: "/images/interior-dark.webp",
+  storyChef: "/images/chef.webp",
 
   // Ingredients
-  vegetables: "photo-1540420773420-3366772f4999",
-  garlicSauce: "photo-1596040033229-a9821ebd058d",
-  freshBread: "photo-1509440159596-0249088772ff",
-  spices: "photo-1596040033229-a9821ebd058d",
-  freshHerbs: "photo-1512621776951-a57141f2eefd", // greens/salad
-  premiumMeat: "photo-1607116667981-ff148a14e975",
+  vegetables: "/images/veg-board.webp",
+  garlicSauce: "/images/garlic-sauce.webp",
+  freshBread: "/images/prep.webp",
+  spices: "/images/ingredients-dark.webp",
+  freshHerbs: "/images/fresh-salad.webp",
+  premiumMeat: "/images/premium-meat.webp",
 
   // Signature menu
-  menuClassic: "photo-1561651823-34feb02250e4",
-  menuBeef: "photo-1606755962773-d324e0a13086",
-  menuFalafel: "photo-1546069901-ba9599a7e63c", // fresh plant-based bowl
-  menuPlatter: "photo-1544025162-d76694265947",
-  menuFries: "photo-1573080496219-bb080dd4f877",
-  menuFamily: "photo-1504674900247-0877df9cc836",
+  menuClassic: "/images/chicken-shawarma.webp",
+  menuBeef: "/images/beef-shawarma.webp",
+  menuFalafel: "/images/falafel-bowl.webp",
+  menuPlatter: "/images/grill-platter.webp",
+  menuFries: "/images/loaded.webp",
+  menuFamily: "/images/family-box.webp",
 
   // Gallery
-  gallery1: "photo-1414235077428-338989a2e8c0", // restaurant tables
-  gallery2: "photo-1552566626-52f8b828add9", // interior
-  gallery3: "photo-1565299624946-b28f40a0ae38", // burger/food
-  gallery4: "photo-1571091718767-18b5b1457add", // fries
-  gallery5: "photo-1546069901-ba9599a7e63c", // fresh bowl
-  gallery6: "photo-1550547660-d9450f859349", // sandwich
-  gallery7: "photo-1568901346375-23c9450c58cd", // food
-  gallery8: "photo-1559339352-11d035aa65de", // dining
+  gallery1: "/images/interior-dark.webp",
+  gallery2: "/images/salmon.webp",
+  gallery3: "/images/grill-platter.webp",
+  gallery4: "/images/bao.webp",
+  gallery5: "/images/fresh-salad.webp",
+  gallery6: "/images/sandwich.webp",
+  gallery7: "/images/premium-meat.webp",
+  gallery8: "/images/interior-2.webp",
 
   // Location
-  locationInterior: "photo-1550966871-3ed3cdb5ed0c",
+  locationInterior: "/images/interior-warm.webp",
 } as const;
 
 export type Feature = {
@@ -215,35 +219,35 @@ export const TESTIMONIALS: Testimonial[] = [
     role: "Regular since day one",
     quote:
       "The beef shawarma ruined every other spot for me. That smoky char is unreal.",
-    image: "photo-1494790108377-be9c29b29330",
+    image: "/images/portrait-1.webp",
   },
   {
     name: "Tobi A.",
     role: "Lunch-run captain",
     quote:
       "Delivery is always hot and the garlic sauce is dangerous. We order weekly for the team.",
-    image: "photo-1500648767791-00dcc994a43e",
+    image: "/images/portrait-2.webp",
   },
   {
     name: "Zainab M.",
     role: "Food creator",
     quote:
       "It looks premium and tastes even better. Ranchi Bite is genuinely a cut above.",
-    image: "photo-1438761681033-6461ffad8d80",
+    image: "/images/portrait-3.webp",
   },
   {
     name: "Kelechi D.",
     role: "First-timer, now hooked",
     quote:
       "You can taste that everything is fresh. The flatbread alone is worth the trip.",
-    image: "photo-1507003211169-0a1dd7228f2d",
+    image: "/images/portrait-4.webp",
   },
   {
     name: "Ife B.",
     role: "Weekend loyalist",
     quote:
       "The mixed wrap is a religious experience. Portion, flavour, vibe — all elite.",
-    image: "photo-1544005313-94ddf0286df2",
+    image: "/images/portrait-5.webp",
   },
 ];
 

@@ -87,8 +87,8 @@ export default function Hero() {
 
   const onMouse = (e: React.MouseEvent) => {
     const { innerWidth, innerHeight } = window;
-    mvX.set((e.clientX / innerWidth - 0.5) * 28);
-    mvY.set((e.clientY / innerHeight - 0.5) * 28);
+    mvX.set((e.clientX / innerWidth - 0.5) * 16);
+    mvY.set((e.clientY / innerHeight - 0.5) * 16);
   };
 
   return (
@@ -105,12 +105,13 @@ export default function Hero() {
       >
         <motion.div
           style={{ x: depthX, y: depthY }}
-          className="absolute -inset-[6%]"
+          className="absolute -inset-[3%]"
         >
-          {/* autonomous slow cinematic zoom (ken-burns), independent of scroll */}
+          {/* autonomous slow cinematic zoom (ken-burns), independent of scroll.
+              Kept subtle so the ingredients framing the shot are never cropped. */}
           <motion.div
-            initial={{ scale: 1.02 }}
-            animate={{ scale: 1.12 }}
+            initial={{ scale: 1 }}
+            animate={{ scale: 1.06 }}
             transition={{
               duration: 16,
               ease: "easeInOut",
@@ -130,12 +131,15 @@ export default function Hero() {
         </motion.div>
       </motion.div>
 
-      {/* Gradients / overlay */}
+      {/* Cinematic overlays — the image's centre is naturally dark (text sits
+          there); a light scrim keeps the fresh ingredients framing the edges
+          clearly visible while grounding the copy. */}
+      <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/30 to-ink/10" />
       <motion.div
         style={{ opacity: overlayOpacity }}
-        className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/40 to-ink"
+        className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent"
       />
-      <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_120%,rgba(217,119,6,0.35),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(70%_50%_at_50%_120%,rgba(217,119,6,0.28),transparent_60%)]" />
 
       {/* Content — vertically centred, left aligned */}
       <motion.div

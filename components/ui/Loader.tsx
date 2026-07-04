@@ -22,21 +22,21 @@ export default function Loader() {
 
     let current = 0;
     const tick = () => {
-      // ease toward 100 with a little organic jitter
-      const step = Math.max(0.5, (100 - current) * 0.06) + Math.random() * 1.5;
+      // snappy ease toward 100 — the loader is a quick flourish, not a wait
+      const step = Math.max(3, (100 - current) * 0.22) + Math.random() * 4;
       current = Math.min(100, current + step);
       setProgress(current);
       if (current < 100) {
-        timer = window.setTimeout(tick, 90);
+        timer = window.setTimeout(tick, 55);
       } else {
-        window.setTimeout(() => setDone(true), 550);
+        window.setTimeout(() => setDone(true), 240);
       }
     };
-    let timer = window.setTimeout(tick, 300);
+    let timer = window.setTimeout(tick, 120);
 
     const wordTimer = window.setInterval(
       () => setWordIndex((i) => (i + 1) % WORDS.length),
-      520
+      300
     );
 
     return () => {
